@@ -1257,6 +1257,19 @@ nav .nav-group-header:hover { background: var(--panel-2); color: var(--text-h); 
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  /* ─── The card hugs the table ─────────────────────────────────────────
+     `.data-table` is content-sized (see the note there), so on a narrow
+     table it no longer fills this card. While the card stayed full-width
+     that surplus became a large empty region INSIDE a bordered, filled
+     panel — rows ending in mid-air against a wall of background, which
+     reads as a broken table rather than as spare room.
+
+     `fit-content` moves the leftover OUTSIDE the card, where it is just
+     page margin and reads as ordinary layout. `max-width: 100%` keeps the
+     other half: a table wider than the available space still stops at the
+     edge and scrolls inside this element, exactly as before. */
+  width: fit-content;
+  max-width: 100%;
   /* ─── Scrolling: horizontal only, and no height cap ───────────────────
      HISTORY. Note #28 gave this element `max-height: calc(100vh - 320px)`
      specifically so that `.data-table thead th`'s `position: sticky` would
