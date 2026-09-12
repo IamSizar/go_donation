@@ -8,7 +8,7 @@
       "port": 5173,
       "autoPort": true,
       "cwd": "admin-web",
-      "env": { "API_TARGET": "http://localhost:8081" }
+      "env": { "API_TARGET": "https://backend-production-59d2.up.railway.app" }
     }
   ]
 }
